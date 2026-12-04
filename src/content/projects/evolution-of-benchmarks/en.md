@@ -15,11 +15,11 @@ facts:
   - { label: "Data through", value: "2026-11-18" }
   - { label: "License", value: "Apache-2.0" }
 ---
-Benchmarks are sets of tasks used to evaluate AI models, such as answering questions, writing code, or using tools. New model announcements arrive with collections of benchmark results. Some names recur across companies and generations; others appear briefly or only at one company. Following those names over time offers a way to study how the public evaluation of frontier models is changing.
+Benchmarks are sets of tasks used to evaluate AI models, such as answering questions, writing code, or using tools. A benchmark score describes performance on a particular test. Following benchmark names rather than scores makes it possible to trace a different kind of change: which tasks companies report on from one model generation to the next.
 
-This project traces the benchmarks named in selected announcements of leading AI models from OpenAI, Google, and Anthropic. It asks three questions: what kinds of tasks appear, which benchmarks become common reference points, and how often a benchmark returns after its first appearance. The timeline above gives an overview of the releases; the analyses below follow the patterns behind it.
+This project traces those names in selected announcements of frontier models from OpenAI, Google, and Anthropic. It asks which tasks the benchmarks represent, which tests become common reference points, and how often a benchmark reappears after its first mention. The timeline above shows the releases; the analysis below follows the benchmarks across them.
 
-The November 18, 2026 snapshot reveals a small shared set alongside many benchmarks seen only once. It also shows a growing share of tasks classified as agentic, although the size of that shift depends strongly on classifications that still need review.
+As of November 18, 2026, fewer than a quarter of the 355 observed benchmarks appear in announcements from more than one company, yet they account for most recorded appearances. By contrast, 214 benchmarks appear in just one announcement. The share of tasks classified as agentic also grows over time, though the size of that shift depends on labels that still need review.
 
 ## What the dataset records
 
@@ -34,13 +34,13 @@ The sample contains 68 named models from 63 announcements, spanning November 202
 
 A model and an announcement are different units. Several named variants can share a launch page, so counting each variant separately gives that page more influence. The release timeline keeps the variants separate to show every model. The analyses of shared benchmarks and reporting histories group models announced by the same company on the same date and source page into one announcement.
 
-The catalog brings alternative names for the same benchmark together. Explicit versions, such as Terminal-Bench 2.0 and 2.1, remain separate entries. Of its 357 entries, 355 appear in the sample by the cutoff. Some older entries combine variants, and a benchmark suite and its components can each be named, so the catalog count should not be read as a count of independent tests.
+The catalog groups alternative names for the same benchmark under one entry but keeps explicit versions, such as Terminal-Bench 2.0 and 2.1, separate. Of the catalog's 357 entries, 355 appear in the sample by the cutoff. Some older entries combine variants, and a benchmark suite and its components can each be named, so the catalog count should not be read as a count of independent tests.
 
-Every recorded appearance comes from a public launch page. A name can appear in a score table, a comparison, a footnote, a component list, or a partner quotation. These are all included. The resulting history describes what companies mention in public; a mention alone does not establish that the new model was scored on that benchmark, that the benchmark was prominent, or that it was used in training.
+Every recorded appearance comes from a public launch page. A name in a comparison, footnote, component list, or partner quotation counts as a mention just as a name in a score table does. A mention alone does not establish that the new model was scored on the benchmark, that the benchmark was prominent on the page, or that it was used in training.
 
 ## How the mix of tasks changes
 
-The opening timeline places each model at its release date in a lane for its company. Each pie shows the task mix of the benchmarks recorded for that model. The circles have equal size, so a larger number of benchmarks does not produce a larger marker. Hollow circles mark models with no recorded benchmarks, and only some model names are printed to keep the overview readable.
+The opening timeline places each model at its release date in a lane for its company. The pies are all the same size: their slices show the mix of tasks, not the number of benchmarks recorded for a model. Hollow circles mark models with no recorded benchmarks, and only some model names are printed to keep the overview readable.
 
 The five colors compress a more detailed classification into broad task categories:
 
@@ -58,21 +58,21 @@ The next figure combines releases within a moving 180-day window. Under this cla
 
 ![Share of five benchmark task categories within a moving 180-day window, from 2023 to November 2026. The Agentic share first appears in September 2024 and reaches about 71% by November 2026.](./charts/benchmark_growth.png)
 
-To build the chart, each model with recorded benchmarks receives one unit of weight, divided evenly across its recorded benchmark mentions. Repeated appearances in later releases count again, and jointly announced variants each contribute separately. Within each window, the weight with a usable classification is scaled to 100%; windows without classified observations remain blank.
+In this chart, each model with recorded benchmarks contributes one unit of weight, divided evenly across its benchmark mentions. Repeated appearances in later releases count again, and jointly announced variants each contribute separately. Within each window, the weight with a usable classification is scaled to 100%; windows without classified observations remain blank.
 
 The changing colors show a shift in the tasks represented on launch pages. Their proportions also depend on which companies released models in each period and which benchmarks have labels. Early releases are sparse, and unclassified benchmarks are excluded from the color proportions. The apparent growth of Agentic tasks therefore needs to be read alongside the classification checks below.
 
 ## A small shared set accounts for most appearances
 
-Most benchmark names in the sample belong to just one company's announcement history. Only 82 of the 355 observed benchmarks, or 23.1%, appear at two or more companies. Of these, 41 appear at all three.
+Most benchmark names appear in announcements from just one company. Only 82 of the 355 observed benchmarks, or 23.1%, appear at two or more companies. Of these, 41 appear at all three.
 
-Those shared benchmarks recur often. Across the 59 announcements that name benchmarks, there are 896 distinct benchmark–announcement pairs: one pair for each benchmark named in each announcement. The shared set accounts for 58.6% of those pairs.
+The picture changes when the unit is an appearance rather than a name. Counting each distinct benchmark once per announcement gives 896 benchmark–announcement pairs across the 59 announcements that name benchmarks. The 82 shared benchmarks account for 58.6% of those pairs.
 
 ![Three bars compare benchmark counts, benchmark–announcement pairs, and equal-announcement weights. Shared benchmarks are 23.1% of observed entries but account for 58.6% of pairs and 60.5% of equal-announcement weight.](./charts/benchmark_shared_core.png)
 
-The pattern also holds when every announcement has equal influence. Give each announcement one unit of weight and divide it across its distinct benchmarks: a page naming ten benchmarks contributes one tenth to each, while a page naming two contributes one half to each. Under this calculation, shared benchmarks account for 60.5% of the average announcement's benchmark mix. The result persists after reducing the influence of long benchmark lists and grouping jointly announced variants.
+The pattern holds even when long benchmark lists carry no more weight than short ones. Give each announcement one unit of weight and divide it across its distinct benchmarks: a page naming ten benchmarks contributes one tenth to each, while a page naming two contributes one half to each. On that basis, shared benchmarks account for 60.5% of the average announcement's benchmark mix.
 
-This is evidence of recurring common reference points within the sample. It does not establish that companies use identical scoring protocols or that their published scores are directly comparable. The calculation follows catalog entries, including separate versions, rather than merging all versions into benchmark families.
+That recurrence makes these benchmarks common reference points in public reporting. It does not establish that companies use identical scoring protocols or that their published scores are directly comparable. The calculation follows catalog entries, including separate versions, rather than merging all versions into benchmark families.
 
 FrontierCode 2.0 appeared in announcements from all three companies within nine days. Anthropic named it on November 9 for Claude Fable and Mythos 5.2, OpenAI on November 17 for GPT-6.2 Astra and Sol, and Google on November 18 for Gemini 4 Neon. The two OpenAI model rows contribute one appearance to this history. [November release audit](https://github.com/isingmodel/evolution_of_benchmarks_in_frontier_models/blob/main/docs/data_refresh_2026_11_22.md).
 
@@ -100,7 +100,7 @@ For each benchmark, the analysis starts a clock at its first recorded appearance
 
 For example, 51 of the 139 benchmarks with a full 180 days of follow-up appear at a second company within that period. A benchmark first mentioned near the cutoff cannot yet contribute to this six-month comparison.
 
-Each row follows a different set of benchmarks, so the percentages cannot be joined into a single adoption curve. A full calendar window also does not guarantee that another company launched a model during it. The table describes how mentions spread within this sample, with those differences in opportunity left visible.
+Each row follows a different set of benchmarks, so the percentages cannot be joined into a single adoption curve. A full calendar window also does not guarantee that another company launched a model during it. The table therefore describes how quickly a name appears on another company's launch page, not how quickly that company begins using the test.
 
 ## The agentic trend depends on the labels
 
@@ -120,13 +120,13 @@ The last column measures classification coverage. A benchmark is covered when it
 
 ![Annual interaction shares and classification coverage from 2023 to 2026. All current labels give a 65.0% interaction share in 2026, while the confidence filter gives 13.5% with only 29.2% coverage. Reviewed-label coverage is zero from 2025 onward.](./charts/interaction_taxonomy_sensitivity.png)
 
-This coverage gap explains why the estimates need care. In 2025, labels meeting the confidence threshold cover 99.2% of the weight and give a 32.4% interaction share. In 2026, coverage falls to 29.2% and the measured share falls to 13.5%. That comparison alone cannot establish a decline in interactive tasks. Likewise, zero coverage by reviewed labels means there is no reviewed basis for an estimate.
+In 2025, labels meeting the confidence threshold cover 99.2% of the weight and give a 32.4% interaction share. In 2026, coverage falls to 29.2% and the measured share falls to 13.5%. The lower share does not by itself show that interactive tasks became less common: the filter leaves most of the 2026 weight unclassified. Reviewed labels cover none of that year's weight, so they provide no estimate.
 
 Counting named models separately changes the 2026 estimate using all current labels only slightly, from 65.0% to 65.5%. Label selection has a much larger effect. Across the full classification table, only 36 of 4,604 labels are accepted; 4,508 still need review, and 60 come from an older classification process without full review. Establishing what a benchmark name refers to and reviewing the tasks it measures are separate pieces of work.
 
 ## What this history tells us
 
-The clearest pattern is the coexistence of recurring shared benchmarks and a long list of names seen only once. A minority of benchmarks accounts for most recorded appearances, even when announcements receive equal weight. The task charts add a useful view of how the reported mix changes, but the strength of the apparent agentic shift remains sensitive to unfinished classification work.
+The clearest finding concerns which benchmarks recur in public reporting. A small set shared across companies accounts for most recorded appearances, even when each announcement carries equal weight. Many other benchmarks appear only once, often too near the cutoff to tell whether they will recur. The task charts suggest a shift toward agentic work, but its magnitude depends on classifications that still need review.
 
 The sample is selective, its coverage varies over time, and launch pages may have changed since publication. It provides a history of public benchmark mentions rather than a complete account of model evaluation. The next steps are to review the labels that most affect the results, document relationships between benchmark versions and families, and distinguish direct results from comparisons, component lists, and quotations. Archived launch pages and benchmark publication dates would also make the timing analysis more informative.
 
